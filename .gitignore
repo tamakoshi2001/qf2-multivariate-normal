@@ -1,0 +1,26 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# レポート本体（個人情報を含むため公開しない）
+report_*
+*.aux
+*.dvi
+*.log
+*.out
+*.synctex.gz
+
+# 講義の配布資料
+数量ファイナンス特論*.pdf
+MVN_random.r
+
+# 手元の学習メモ
+ローリング共分散の逐次更新_解説.md
+
+# レポートで使わない図（本文の図は *_annot）
+output_py/*.pdf
+output_py/*.png
+!output_py/*_annot.pdf
+!output_py/*_annot.png
