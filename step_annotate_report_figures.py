@@ -190,6 +190,7 @@ def fig3(sp: dict) -> None:
     ax.set_xlabel("資産数（次元）$N$")
     ax.set_ylabel("1期あたりの因子更新時間 [ms]")
     ax.legend(loc="lower right", frameon=True, fontsize=7.0)
+    assert (roll < full).any() and (ewma < full).any(), "逐次更新がフル再計算を下回る次元がない"
     i_roll = int(np.argmax(roll < full))
     i_ewma = int(np.argmax(ewma < full))
     print("first N where rolling < full:", d[i_roll], " EWMA < full:", d[i_ewma])

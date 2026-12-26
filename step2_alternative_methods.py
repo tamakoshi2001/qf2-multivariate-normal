@@ -80,7 +80,11 @@ def add_cov_ellipse(ax: plt.Axes, mean: np.ndarray, cov2d: np.ndarray, conf: flo
 
 
 def sequential_conditional_mvn(rng: np.random.Generator, mu: np.ndarray, Sigma: np.ndarray, n: int) -> np.ndarray:
-    """条件付き分布 p(x_1) p(x_2|x_1) ... p(x_N|x_{1:N-1}) に基づく逐次サンプリング。"""
+    """条件付き分布 p(x_1) p(x_2|x_1) ... p(x_N|x_{1:N-1}) に基づく逐次サンプリング。
+
+    式どおりに毎回連立方程式を解くため計算量は O(N^4)。レポートの表1の N^3/3 は、
+    コレスキー因子 L を1回求めて再利用する場合の値である。
+    """
     N = len(mu)
     X = np.zeros((n, N))
     X[:, 0] = rng.normal(mu[0], np.sqrt(Sigma[0, 0]), size=n)

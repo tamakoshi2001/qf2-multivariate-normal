@@ -7,7 +7,7 @@
 2. rho_23 変化に対する行列式 det(P)・最小固有値・コレスキー因子 L_33 の挙動
 3. 実務における破綻ケース検証:
    (i) ストレス相関書き換え (rho_23 = 0.80) と Higham 交互射影 / 固有値クリッピング修復
-   (ii) 欠損値下のペアワイズ共分散による負固有値の発生
+   (ii) 欠損値下のペアワイズ相関による負固有値の発生
    (iii) 小標本高次元 (N = 50 > T = 30) のランク落ちと縮小推定 (Shrinkage) による正定値回復
 """
 
@@ -64,7 +64,7 @@ def configure_japanese_font() -> str:
 
 
 def nearest_correlation_higham(A: np.ndarray, eps_eig: float = 1e-4, max_iter: int = 100, tol: float = 1e-10) -> np.ndarray:
-    """Higham (2002) の交互射影アルゴリズム + 微小固有値フロアにより最近傍の正定値相関行列を求める。"""
+    """Higham (2002) の交互射影アルゴリズム で、最小固有値を eps_eig 以上に保った最近傍の相関行列を求める。"""
     Y = A.copy()
     dS = np.zeros_like(A)
     for _ in range(max_iter):
